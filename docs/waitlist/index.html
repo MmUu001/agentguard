@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentGuard — Pro packs waitlist</title>
+<style>
+  :root{
+    --bg:#0d1117; --paper:#161b22; --line:#30363d; --ink:#e6edf3;
+    --dim:#8b949e; --accent:#58a6ff; --ok:#3fb950; --warn:#d29922;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 24px 96px}
+  .kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+  h1{font-size:34px;line-height:1.25;margin:10px 0 12px;letter-spacing:-.02em}
+  .sub{color:var(--dim);font-size:17px;margin:0 0 30px;max-width:42em}
+  img.demo{width:100%;border:1px solid var(--line);border-radius:8px;display:block;margin:0 0 30px}
+  h2{font-size:19px;margin:38px 0 10px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin:14px 0}
+  .card b{display:block;margin-bottom:6px}
+  .card p{margin:0;color:var(--dim);font-size:14.5px}
+  .card a{color:var(--accent)}
+  .note{border-left:3px solid var(--warn);background:#1f1a10;border-radius:0 6px 6px 0;
+    padding:12px 16px;margin:18px 0;font-size:14px;color:#d8c9a8}
+  .form-slot{border:1px dashed var(--line);border-radius:8px;padding:28px 20px;text-align:center;color:var(--dim);font-size:14px}
+  .form-slot code{background:#1f242c;padding:2px 6px;border-radius:4px;color:var(--warn)}
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+  footer a{color:var(--accent);text-decoration:none}
+  @media(max-width:560px){h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">AGENTGUARD · WAITLIST</div>
+  <h1>A local firewall for AI-agent tool calls — and its compliance packs</h1>
+  <p class="sub">
+    The core is free forever: one YAML file decides what your agent may and may not
+    do through MCP, fail-closed by default. The <b>Pro packs</b> (SOC 2 / PCI-DSS
+    compliance mappings, audit report templates) are in validation — leave your
+    email if you want to know when they ship.
+  </p>
+
+  <img class="demo" src="../images/demo-agentguard.gif"
+       alt="agentguard demo: .env read blocked, system write blocked, fail-closed">
+
+  <h2>Why the Pro packs exist</h2>
+  <div class="card">
+    <b>They sell content and evidence, not code.</b>
+    <p>
+      The proxy, the engine and all 30 rules stay free — a fork can delete any code
+      gate in three lines, so gating code would only hurt trust. What a fork cannot
+      produce: reviewed clause→rule mappings an auditor accepts, and report formats
+      that already survived a review. <a href="../why-pro.md">Read the full reasoning →</a>
+    </p>
+  </div>
+  <div class="card">
+    <b>A public sample exists — judge it before paying for anything.</b>
+    <p>
+      The SOC 2 mapping sample (CC6.1 / CC6.6 / CC6.7 / CC7.2 / CC7.3 → rule IDs →
+      audit evidence) is published in the repo for open review:
+      <a href="../compliance/soc2-mapping-sample.md">docs/compliance/soc2-mapping-sample.md →</a>
+    </p>
+  </div>
+
+  <div class="note">
+    <b>Status: validation stage.</b> Nothing is on sale. No payment link exists.
+    Prices below are indicative assumptions — clicking one records your signal, it
+    does not charge anything.
+  </div>
+
+  <h2>Which price feels fair for the Pro pack?</h2>
+  <!-- Replace the placeholder below with the Tally form B embed (3-option, clicks only) -->
+  <div class="form-slot">
+    [Price poll placeholder] — replace with Tally form B embed:<br>
+    <code>FORM_B_URL</code>
+  </div>
+
+  <h2>Get notified when the packs ship</h2>
+  <!-- Replace the placeholder below with the Tally form A embed (email only) -->
+  <div class="form-slot">
+    [Waitlist form placeholder] — replace with Tally form A embed:<br>
+    <code>FORM_A_URL</code>
+  </div>
+
+  <footer>
+    <a href="https://github.com/MmUu001/agentguard">GitHub</a> ·
+    <a href="https://www.npmjs.com/package/@leeruu/agentguard">npm</a> ·
+    Apache-2.0 · no telemetry, no accounts, audit logs stay on your disk.
+  </footer>
+</div>
+</body>
+</html>

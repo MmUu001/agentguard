@@ -1,0 +1,43 @@
+# AgentGuard 周指标记录（G1 数据底账）
+
+> 采集节奏：每周一。数据源全部公开 API + 两个仅 owner 可见的后台（GitHub Traffic / Hashnode views）。
+> 去噪规则（方案 6.2）：发布日 24h 内下载量剔除；多包同日同峰 = 镜像同步；只把「连续 3 天以上、每天 ≥3 次」算自然流量。
+
+## G1 判定线（2026-12-28 评估，AG 主攻版口径）
+
+| 指标 | 目标 |
+|---|---|
+| GitHub unique visitors | ≥ 400 / 月 |
+| stars | ≥ 20（单仓库） |
+| 外部 issue / 讨论 | ≥ 3 |
+| npm 去噪周下载 | ≥ 60 |
+
+## 周表
+
+| 日期 | npm 本周非零日 | npm 去噪周下载 | stars | forks | issues | Traffic unique | 文章 views（HN/掘金/Hashnode） | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 2026-11-26 | 11-19~22 发布期尖峰；11-24 发布日 186；11-25 后待进 API | — | 1 | 0 | 0 | 待采 | dev.to: reactions 0 / comments 1（已回复）；Hashnode: 1 view；掘金: 0 | 基线 |
+| 2026-12-01 | | | | | | | | W1 |
+| 2026-12-08 | | | | | | | | W2 |
+| 2026-12-15 | | | | | | | | W3 |
+| 2026-12-22 | | | | | | | | W4 |
+| 2026-12-28 | | | | | | | | **G1 判定日** |
+
+## 采集命令备忘（我这边跑的）
+
+```powershell
+# npm 逐日
+Invoke-RestMethod "https://api.npmjs.org/downloads/range/last-week/@leeruu%2Fagentguard"
+# GitHub 信任指标
+Invoke-RestMethod "https://api.github.com/repos/MmUu001/agentguard" -Headers @{ "User-Agent" = "meta" }
+# dev.to 互动（views 不公开）
+Invoke-RestMethod "https://dev.to/api/articles/mmuu001/the-mcp-stdio-disclosure-wont-get-patched-i-built-a-local-guard-for-the-layer-it-named-52b6"
+```
+
+你的事（每次 1 分钟）：GitHub repo → Insights → Traffic 截图；Hashnode → Dashboard → Analytics 的 views 数字。
+
+## 判定规则速查（方案 6.3）
+
+- G1 曝光够、安装少 → 改首屏/GIF，**不改功能**
+- G1 曝光不够 → 换渠道，不写代码
+- 连续两轮（8 周）不达标 → 停止市场投入，转维护态
