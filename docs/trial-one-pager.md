@@ -125,6 +125,6 @@ npx -y @leeruu/agentguard audit list --limit 20
 | Windows / macOS / Linux | ✅ 都在测（Windows 是重点覆盖） |
 | Claude Code / Cursor / Cline | ✅ 同一份配置结构 |
 | Node 版本 | 需要 ≥ 20 |
-| npm 版本 | `@leeruu/agentguard@0.2.0`（latest，无 beta tag） |
+| npm 版本 | `@leeruu/agentguard@0.2.1`（latest，无 beta tag） |
 | 工具返回值检查 | ❌ 没做，明确缺口 |
 | 交互式审批（ask 弹确认） | ❌ 没做，`ask` 当前一律拒绝 |
