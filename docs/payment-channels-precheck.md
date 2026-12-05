@@ -8,19 +8,24 @@
 
 | 通道 | 大陆个人卖家 | 结论 | 依据 |
 |---|---|---|---|
-| **Paddle** | ✅ **实证可行** | **首选** | 官方：「works with software businesses anywhere in the world except unsupported countries」——不支持名单全是制裁国，中国大陆不在其中；且有北京海淀个人以 Individual seller, country China 走完注册+KYC+上架全流程的公开实证（GitHub GoldPulse 文档，2026-11 查证） |
-| Gumroad | ⚠️ 可注册但提现痛 | 备选 | 120 国可注册，但**银行打款国家名单不含中国大陆**（名单从 Hong Kong 直接到 India）；大陆卖家只能走 PayPal 提现（另收 2%、USD 结算、提现链路长）；官方明确不支持 Payoneer/TransferWise；抽成 10%+$0.50（直销）/30%（Discovery） |
-| Lemon Squeezy | ❌ 出局 | — | **官方宣布关停**："no longer accepting new sign-ups and will shut down on March 31, 2027"；官方继任指向 Stripe Managed Payments |
-| Stripe Managed Payments | ❌ 出局 | — | Stripe 支持国家列表不含中国大陆，个人/公司均无法直接开户；Managed Payments 沿用 Stripe 主体要求 |
-| Pocketsflow / Creem | ⚠️ 观察 | 备胎 | 新兴 MoR，明文支持大陆个人收款到 CN 银行账户（Pocketsflow 2%/笔）；但平台小、2026 年新上、跑路/封号风险未验证——**不作主路径**，双周复核时顺带观察 |
+| **Creem** | ✅ 明确支持 | **首选（2026-11 修订）** | 个人可注册（身份证+人脸，税务注册选中国）；费率 3.9%+$0.40；**支付宝直提**；审核 1–2 工作日；要求可访问的网站含 ToS/隐私页。多篇 2026 中文评测一致推荐为大陆个人首选——但平台较新（风控宽松是双刃），进入 P3 前需回源复核 |
+| Dodo Payments | ✅ 支持大陆提现 | 次选 | 3.8–3.9% + $0.40；20 万卖家实证研究（JasonZhu SSRN）列为大陆无主体开发者首选之一；同样较新 |
+| Waffo Pancake | ✅ 支持 | 备选 | 3.9% + $0.50；提现到大陆银行卡/支付宝（单笔 5 万、年 30 万限额）；支持微信支付 |
+| **Paddle** | ✅ **实证可行** | 备选（费率最高） | 官方：「works with software businesses anywhere in the world except unsupported countries」——不支持名单全是制裁国，大陆不在其中；有北京个人 Individual seller 全流程实证。5% + $0.50，审核要求产品网站 |
+| Gumroad | ⚠️ 可注册但提现痛 | 兜底 | 120 国可注册，但**银行打款国家名单不含中国大陆**；只能 PayPal 提现（另收 2%；官方不支持 Payoneer/TransferWise）；抽成 10%+$0.50（直销） |
+| Polar.sh | ❌ **不支持大陆提现** | 出局 | 走 Stripe Connect Express 发 payout，支持列表含港澳台、**不含中国大陆**（2026-11 多源核实） |
+| Lemon Squeezy | ❌ 出局 | — | **官方宣布关停**："no longer accepting new sign-ups and will shut down on March 31, 2027" |
+| Stripe Managed Payments | ❌ 出局 | — | Stripe 支持国家列表不含中国大陆 |
+| Pocketsflow | ⚠️ 观察 | — | 明文支持大陆个人收款到 CN 银行账户，但平台小、风险未验证 |
 
 ## G3 通道排序（修订版）
 
 ```
-首选：Paddle（Individual seller, country China——大陆个人路径有公开实证）
-备选：Gumroad（PayPal 提现，磨损大但可行）
-观察：Pocketsflow / Creem（新兴 MoR，双周复核时看存活与口碑）
-出局：Lemon Squeezy（关停）、Stripe Managed Payments（地区不支持）
+首选：Creem（支付宝提现、3.9%+$0.40、个人可注册——2026-11 修订，平台较新需回源复核）
+次选：Dodo Payments（3.8%+$0.40，大陆提现，同样较新）
+备选：Paddle（最稳但费率最高 5%+$0.50、审核最严）
+兜底：Gumroad（PayPal 提现，磨损大）
+出局：Polar.sh（不支持大陆提现）、Lemon Squeezy（关停）、Stripe（不可开户）
 ```
 
 ## Paddle 前置要求（G3 启动前须备齐）
