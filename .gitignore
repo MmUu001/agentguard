@@ -18,3 +18,7 @@ coverage/
 /docs/review-vs-aegis.md
 /docs/retro-0.1.x.md
 .tmp-gif/
+
+# 其他项目的动效演示产物，误放在本仓库目录，勿提交
+/官网创意动效演示/
+/滚动动效演示/
