@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentGuard — MCP 工具调用的本地防火墙</title>
+<meta name="description" content="夹在 agent 与 MCP server 之间的 stdio 代理。一份 YAML 决定 agent 哪些工具调用不许做：fail-closed、可审计、不联网。">
+<meta property="og:title" content="AgentGuard — MCP 工具调用的本地防火墙">
+<meta property="og:description" content="一份 YAML 决定 agent 哪些事不许做。fail-closed、可审计、不联网。">
+<meta property="og:image" content="images/demo-agentguard.gif">
+<style>
+  :root{
+    --bg:#0d1117; --paper:#161b22; --line:#30363d; --ink:#e6edf3;
+    --dim:#8b949e; --accent:#58a6ff; --ok:#3fb950; --warn:#d29922; --bad:#f85149;
+    --mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.7 -apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:64px 24px 96px}
+  .kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+  h1{font-size:36px;line-height:1.22;margin:10px 0 14px;letter-spacing:-.02em}
+  .sub{color:var(--dim);font-size:17px;margin:0 0 28px;max-width:42em}
+  .demo-wrap{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#0b0f14;position:relative}
+  .demo-wrap a{display:block}
+  img.demo{width:100%;height:auto;display:block}
+  .demo-badge{position:absolute;top:10px;right:10px;font-size:11.5px;letter-spacing:.06em;
+    background:rgba(13,17,23,.82);border:1px solid var(--line);border-radius:999px;
+    padding:3px 10px;color:var(--dim);pointer-events:none}
+  .demo-cap{font-size:12.5px;color:var(--dim);margin:8px 0 30px}
+  h2{font-size:19px;margin:40px 0 12px}
+  pre{background:#0b0f14;border:1px solid var(--line);border-radius:8px;
+    padding:16px 18px;overflow-x:auto;margin:12px 0;font-size:13.5px;line-height:1.65}
+  code{font-family:var(--mono);font-size:.92em}
+  pre code{color:#c9d1d9}
+  .cmt{color:#6e7681}
+  .links{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0 0}
+  .lnk{display:block;padding:15px 18px;border:1px solid var(--line);border-radius:8px;
+    background:var(--paper);color:var(--ink);text-decoration:none;transition:.15s}
+  .lnk:hover{border-color:var(--accent);background:#111b26}
+  .lnk b{display:block;font-size:15px;margin-bottom:3px}
+  .lnk span{font-size:13px;color:var(--dim)}
+  .note{border-left:3px solid var(--warn);background:#1f1a10;border-radius:0 6px 6px 0;
+    padding:13px 16px;margin:22px 0;font-size:14px;color:#d8c9a8}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0}
+  .fact{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--paper)}
+  .fact b{display:block;font-family:var(--mono);font-size:19px;color:var(--ink)}
+  .fact span{font-size:12.5px;color:var(--dim)}
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--dim)}
+  footer a{color:var(--accent);text-decoration:none}
+  @media(max-width:620px){
+    h1{font-size:28px}.links{grid-template-columns:1fr}
+    .wrap{padding:40px 18px 72px}
+    .facts{grid-template-columns:repeat(3,1fr);gap:8px}
+    .fact{padding:12px 10px}
+    .fact b{font-size:17px}
+    .fact span{font-size:11.5px;line-height:1.4}
+    pre{font-size:12px;padding:14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">MCP TOOL-CALL FIREWALL</div>
+  <h1>一份 YAML，决定 agent 哪些事不许做</h1>
+  <p class="sub">
+    AgentGuard 夹在你的 agent 与真实 MCP server 之间。它不换环境、不改 agent，
+    只在你已有的 MCP 配置里把 server 命令包一层 —— 每次工具调用先过一遍策略再转发。
+  </p>
+
+  <div class="demo-wrap">
+    <a href="images/demo-agentguard.gif" target="_blank" rel="noopener">
+      <img class="demo" src="images/demo-agentguard.gif"
+           alt="agentguard demo：读 .env 被拦、写 /etc/hosts 被拦、未定义工具按 fail-closed 拒绝">
+    </a>
+    <span class="demo-badge">▸ demo 回放 · 点击放大</span>
+  </div>
+  <p class="demo-cap">
+    上面是 <code>npx -y @leeruu/agentguard demo</code> 的真实输出回放 —— 内置假 server 走一遍真实代理链路，不是示意动画。
+  </p>
+
+  <h2>三步试一下</h2>
+<pre><code><span class="cmt"># 1. 没有任何依赖、不需要 AI 客户端</span>
+npx -y @leeruu/agentguard demo
+
+<span class="cmt"># 2. 生成策略文件（默认 27 条规则）</span>
+npx -y @leeruu/agentguard init
+
+<span class="cmt"># 3. 先看它会拦住什么，再决定接不接</span>
+npx -y @leeruu/agentguard check</code></pre>
+
+  <div class="note">
+    <b>边界先行：</b>它只看<b>请求方向</b>，不看工具返回值 —— 返回值里的密钥泄漏它拦不住，
+    这是明确缺口，不假装支持。另外词法路径匹配对 Windows 目录联接是已知绕过，详见 README。
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b>30</b><span>策略规则（4 套包）</span></div>
+    <div class="fact"><b>336</b><span>断言 / 15 个套件</span></div>
+    <div class="fact"><b>1</b><span>运行时依赖（yaml）</span></div>
+  </div>
+
+  <h2>去哪里看</h2>
+  <div class="links">
+    <a class="lnk" href="https://github.com/MmUu001/agentguard">
+      <b>GitHub 仓库</b><span>源码、策略包、测试，Apache-2.0</span>
+    </a>
+    <a class="lnk" href="https://www.npmjs.com/package/@leeruu/agentguard">
+      <b>npm</b><span>@leeruu/agentguard 0.2.1</span>
+    </a>
+    <a class="lnk" href="https://github.com/MmUu001/agentguard/blob/main/docs/quickstart.md">
+      <b>5 分钟接入指南</b><span>Cline / Cursor / Claude Code 通用步骤</span>
+    </a>
+    <a class="lnk" href="waitlist/">
+      <b>Pro 策略包 →</b><span>SOC 2 映射、合规报表；尚在验证中</span>
+    </a>
+  </div>
+
+  <footer>
+    Apache-2.0 · 不联网 · 审计只写本地
+    · <a href="https://github.com/MmUu001/agentguard">源码</a>
+    · <a href="https://github.com/MmUu001/agentguard/issues">反馈 / 报误拦</a>
+  </footer>
+
+</div>
+</body>
+</html>
