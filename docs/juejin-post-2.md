@@ -183,3 +183,16 @@ function normalize(p) {
 
 源码：https://github.com/MmUu001/agentguard
 npm：https://www.npmjs.com/package/@leeruu/agentguard
+
+内容由AI生成
+
+---
+AIGC:
+  Label: "1"
+  ContentProducer: 001191340100MA8QP9WJ5400000
+  ProduceID: 1a5e7ec7-effe-4067-9f46-711223026e6b:b30e20d6-0017-4812-b64d-e2d9b3fda475
+  ReservedCode1: ""
+  ContentPropagator: 001191340100MA8QP9WJ5400000
+  PropagateID: 1a5e7ec7-effe-4067-9f46-711223026e6b:b30e20d6-0017-4812-b64d-e2d9b3fda475
+  ReservedCode2: ""
+---
