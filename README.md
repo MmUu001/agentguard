@@ -67,7 +67,7 @@ npx -y @leeruu/agentguard check     # 看它会拦住什么，再决定接不接
 
 > 状态：**已发布** `@leeruu/agentguard@0.2.1`。`core` + `secrets` + `git` + `net` 四套策略包 30 条规则，336 条断言全绿。
 > 源码 2,936 行（16 个文件）+ 295 行策略包 YAML；运行时依赖 1 个（`yaml`）；Node ≥ 20。
-> 仓库：<https://github.com/MmUu001/agentguard> · npm：<https://www.npmjs.com/package/@leeruu/agentguard>
+> 仓库：<https://github.com/MmUu001/agentguard> · npm：<https://www.npmjs.com/package/@leeruu/agentguard> · 站点：<https://mmuu001.github.io/agentguard/>
 
 ## 现状
 

@@ -1,6 +1,7 @@
 # Waitlist 单页（P2 前置件）
 
-> **状态**：页面已改造成「零依赖可上线」——**不接表单也能用**，GitHub Star/Watch 即原生 waitlist；拿到 Tally URL 后改两行即升级。
+> **状态**：✅ **已上线** → <https://mmuu001.github.io/agentguard/waitlist/>（GitHub Pages，2026-12-14）。
+> 页面自带降级：未接 Tally 时用 GitHub Star/Watch 作为原生 waitlist。
 > 用途：分发落地页；三档价格点击做**只统计信号不收款**的验证；email 收集供 G2「waitlist ≥25」判定。
 
 ## 文件
